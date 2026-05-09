@@ -1,14 +1,15 @@
-import { Equipment, Reservation, Room, Subject } from '../types';
+import { Equipment, Reservation, Room, Subject, User } from '../types';
+import { findNameById, findTeacherName } from '../utils/helpers';
 
 interface ReservationsTableProps {
   reservations: Reservation[];
   rooms: Room[];
   equipment: Equipment[];
   subjects: Subject[];
+  users?: User[];
 }
 
-export default function ReservationsTable({ reservations, rooms, equipment, subjects }: ReservationsTableProps) {
-  const findName = (id: number, items: { id: number; nom: string }[]) => items.find((item) => item.id === id)?.nom ?? 'N/A';
+export default function ReservationsTable({ reservations, rooms, equipment, subjects, users = [] }: ReservationsTableProps) {
 
   return (
     <section className="panel">
@@ -31,10 +32,10 @@ export default function ReservationsTable({ reservations, rooms, equipment, subj
             {reservations.map((reservation) => (
               <tr key={reservation.id}>
                 <td>{reservation.id}</td>
-                <td>{reservation.userId}</td>
-                <td>{findName(reservation.salleId, rooms)}</td>
-                <td>{findName(reservation.materielId, equipment)}</td>
-                <td>{findName(reservation.matiereId, subjects)}</td>
+                <td>{findTeacherName(reservation.userId, users)}</td>
+                <td>{findNameById(reservation.salleId, rooms)}</td>
+                <td>{findNameById(reservation.materielId, equipment)}</td>
+                <td>{findNameById(reservation.matiereId, subjects)}</td>
                 <td>{reservation.date}</td>
                 <td>{reservation.heureDebut} - {reservation.heureFin}</td>
                 <td>

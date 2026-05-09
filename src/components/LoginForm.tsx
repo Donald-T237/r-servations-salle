@@ -33,7 +33,7 @@ export default function LoginForm({ users, onLogin }: LoginFormProps) {
               type="email"
               required
               value={email}
-              placeholder="anne.dupont@ecole.fr"
+              placeholder="donald.teffo@ecole.fr"
               onChange={(event) => setEmail(event.target.value)}
             />
           </label>
